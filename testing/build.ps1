@@ -52,7 +52,7 @@ $serverDir = Join-Path $root 'server'
 New-Item -ItemType Directory -Force $serverDir | Out-Null
 Copy-Item (Join-Path $bin 'server.exe') $serverDir -Force
 if (-not (Test-Path (Join-Path $serverDir 'server-config.ini'))) {
-    Set-Content (Join-Path $serverDir 'server-config.ini') "port = 6767`nmaxplayers = 4`n" -Encoding ascii
+    Set-Content (Join-Path $serverDir 'server-config.ini') "port = 6767`nmaxplayers = 8`n" -Encoding ascii
 }
 
 if (-not $Deploy) { Write-Host "Built into $bin (server copied to $serverDir)."; exit 0 }
