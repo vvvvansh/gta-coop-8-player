@@ -2,6 +2,13 @@
 
 Newest first. Every change to the game folder or the CoopAndreas fork goes here.
 
+## 2026-12-17: Eight-player capacity groundwork (static review; runtime not verified)
+- Compared the fork with `multiplayereverything/gta-coop`: the upstream already has an 8-connection server cap, dynamic remote-player storage, eight reusable remote slots, and a 10-entry pad/player-info indexing scheme. The upstream public guide and mission sweep still describe four-player gameplay.
+- Confirmed the game-side player slots are mapped as remote slot + 2; with 8 total network clients, each game needs at most 7 remote player-info entries (native indices 2–8). The existing scanlist/sector relocation reserves enough memory for the expanded player-info region. No new player-manager architecture was needed.
+- Corrected the inherited `0x40914E` scanlist relocation classification: it is now in the direct-pointer patch group, matching the SA-MP/OpenSAMP relocation implementation. Left the separate `0x564DC7` write unchanged because its exact purpose was not independently established.
+- Set the server default to 8 total connections, updated generated/friend-package server configs and the local test guide, and bumped the network version to 1.0.2 so clients from the upstream 1.0.1 build cannot silently mix with this fork.
+- Expanded headless and local test scripts to exercise eight server connections / one game client plus seven bots. The mission sweep remains deliberately four-player. No build, automated test, or GTA runtime test was run for this entry; eight-player gameplay remains unverified.
+
 ## 2026-10-27: 1.0.0 published; 1.0.1 fixes from the owner's playtest (testing/playtest-fixes.ps1)
 - 1.0.0 released on github.com/multiplayereverything/gta-coop (version string 1.0.0; commits there carry the
   JessniX noreply address instead of the local one).
