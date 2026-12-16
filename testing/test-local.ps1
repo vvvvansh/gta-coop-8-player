@@ -1,6 +1,6 @@
 # Local in-game test: one server + game windows and/or headless bots, up to 8 players total.
 #
-#   powershell -ExecutionPolicy Bypass -File testing\test-local.ps1 -Instances 1 -Bots 3
+#   powershell -ExecutionPolicy Bypass -File testing\test-local.ps1 -Instances 1 -Bots 7
 #   powershell -ExecutionPolicy Bypass -File testing\test-local.ps1 -Instances 2
 #
 # Needs: testing\build.ps1 -Deploy (no serial key: this fork removed the beta key check).

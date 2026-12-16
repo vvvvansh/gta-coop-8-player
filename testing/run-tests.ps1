@@ -63,9 +63,9 @@ try {
     Start-Sleep -Seconds 3
 
     # 2. One additional player is refused while the server is full
-    $extra = Start-Bot 'Player5' 4 4 @('--expect-refused')
+    $extra = Start-Bot 'OverflowPlayer' $MaxPlayers 4 @('--expect-refused')
     $extra.WaitForExit()
-    $r5 = Get-BotResult 'Player5'
+    $r5 = Get-BotResult 'OverflowPlayer'
     Add-Result "Player $($MaxPlayers + 1) refused when full" ([bool]$r5.pass) "status=$($r5.status)"
 
     $bots | ForEach-Object { $_.WaitForExit() }

@@ -1,6 +1,6 @@
 # GTA San Andreas Co-op
 
-**GTA Co-op 1.0.1:** play the whole GTA San Andreas story with friends. Up to 8 players share one world: missions, cutscenes, money, saves, gang territories and collectibles stay in sync. It runs on **GTA San Andreas PC 1.0 US** (Windows), online over the internet, a VPN or your LAN.
+**GTA Co-op 1.0.1:** play the whole GTA San Andreas story with friends. Up to 4 players share one world: missions, cutscenes, money, saves, gang territories and collectibles stay in sync. It runs on **GTA San Andreas PC 1.0 US** (Windows), online over the internet, a VPN or your LAN.
 
 Created and largely built by **JessniX**, and maintained by **Multiplayer Everything** and **JessniX**. Based on [CoopAndreas](https://github.com/Tornamic/CoopAndreas) by Tornamic and its contributors (GPL-3.0).
 
@@ -14,7 +14,7 @@ Everyone needs the same version (1.0.1). The server turns away other versions.
 
 ## Play
 
-- **Host:** run `server\server.exe` and leave it open (UDP port 6767, up to 8 players, see `server-config.ini`). Friends reach you through a port forward of UDP 6767, or through a VPN such as Tailscale, ZeroTier or Radmin VPN (easiest).
+- **Host:** run `server\server.exe` and leave it open (UDP port 6767, up to 4 players, see `server-config.ini`). Friends reach you through a port forward of UDP 6767, or through a VPN such as Tailscale, ZeroTier or Radmin VPN (easiest).
 - **Everyone, the host too:** start `LaunchCoopAndreas.exe`, then Start Game, enter a nickname, the host's address (the host uses `127.0.0.1`) and port `6767`, and Connect.
 - **The host joins first.** The first player in runs the story, but **anyone can start a mission**: walk into its marker (or type `/mission <name>`) and the host's game starts it, with the host moved to the marker.
 

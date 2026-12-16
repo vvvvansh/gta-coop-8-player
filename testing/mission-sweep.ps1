@@ -1,4 +1,4 @@
-# Configurable-player mission sweep: a test game copy (host) + bots run through missions one by one.
+# 4-player mission sweep: a test game copy (host) + 3 bots run through missions one by one.
 # Per mission: start it (startmission <id>), skip every cutscene by vote (bots vote, then the host),
 # let it run, fail it by killing the host, wait for respawn. Records what the host saw (events) and what the
 # other players received (bot MISSION counters). Restarts the game after crashes or stuck missions.
@@ -8,7 +8,7 @@
 #   powershell -ExecutionPolicy Bypass -File testing\mission-sweep.ps1 -Missions "113-134"  # side missions
 #
 # Output: testing\reports\sweep-<time>\ missions.json, missions.md, per-mission timelines, crash logs.
-# This is a smoke test (does it start, sync and end cleanly with the configured players), not a full playthrough.
+# This is a smoke test (does it start, sync and end cleanly with 4 players), not a full playthrough.
 
 param(
     [string]$Missions = '11-112',   # ids and ranges: "11-20,35,40-45"
@@ -47,7 +47,7 @@ Select-String -Path (Join-Path $root 'CoopAndreas\scm\main.txt') -Pattern '^DEFI
 $work = Join-Path $env:TEMP "coopandreas-sweep-$Port"
 New-Item -ItemType Directory -Force $work | Out-Null
 Copy-Item (Join-Path $LabBin 'server.exe') $work -Force
-Set-Content (Join-Path $work 'server-config.ini') "port = $Port`nmaxplayers = 8`n" -Encoding ascii
+Set-Content (Join-Path $work 'server-config.ini') "port = $Port`nmaxplayers = 4`n" -Encoding ascii
 
 # only this sweep's own processes are ever stopped, so two sweeps (mission-sweep-parallel.ps1) can run side by side
 $script:Game = $null
