@@ -356,8 +356,8 @@ void FixCrashes()
 
 unsigned char ScanCodeBuffer[SCANCODE_BUFFER_SIZE];
 
-const unsigned int RelocateScanCodesPatch1[13] = {0x5DC7AA, 0x41A85D, 0x41A864, 0x408259, 0x711B32, 0x699CF8, 0x4092EC,
-    0x408702, 0x564220, 0x564172, 0x563845, 0x84E9C2, 0x85652D};
+const unsigned int RelocateScanCodesPatch1[14] = {0x5DC7AA, 0x41A85D, 0x41A864, 0x408259, 0x711B32, 0x699CF8, 0x4092EC,
+    0x40914E, 0x408702, 0x564220, 0x564172, 0x563845, 0x84E9C2, 0x85652D};
 
 const unsigned int RelocateScanCodesPatch2[56] = {0x0040D68C, 0x005664D7, 0x00566586, 0x00408706, 0x0056B3B1,
     0x0056AD91, 0x0056A85F, 0x005675FA, 0x0056CD84, 0x0056CC79, 0x0056CB51, 0x0056CA4A, 0x0056C664, 0x0056C569,
@@ -367,8 +367,8 @@ const unsigned int RelocateScanCodesPatch2[56] = {0x0040D68C, 0x005664D7, 0x0056
     0x0056ACA3, 0x0056A766, 0x0056A685, 0x0070B9BA, 0x0056479D, 0x0070ACB2, 0x006063C7, 0x00699CFE, 0x0041A861,
     0x0040E061, 0x0040DF5E, 0x0040DDCE, 0x0040DB0E, 0x0040D98C, 0x01566855};
 
-const unsigned int RelocateScanCodesPatch3[12] = {0x004091C5, 0x00409367, 0x0040D9C5, 0x0040DB47, 0x0040DC61,
-    0x0040DE07, 0x0040DF97, 0x0040E09A, 0x00534A98, 0x00534DFA, 0x0071CDB0, 0x40914E};
+const unsigned int RelocateScanCodesPatch3[11] = {0x004091C5, 0x00409367, 0x0040D9C5, 0x0040DB47, 0x0040DC61,
+    0x0040DE07, 0x0040DF97, 0x0040E09A, 0x00534A98, 0x00534DFA, 0x0071CDB0};
 
 const unsigned int RelocateScanCodesPatch4[4] = {0x005634A6, 0x005638DF, 0x0056420F, 0x00564283};
 
@@ -378,7 +378,7 @@ void RelocateScanCodes()
     memset(ScanCodeBuffer, 0, SCANCODE_BUFFER_SIZE);
     unsigned char* scanCodeBufferBase = &ScanCodeBuffer[0];
 
-    for (int i = 0; i < 13; i++)
+    for (int i = 0; i < 14; i++)
     {
         VirtualProtect((PVOID)RelocateScanCodesPatch1[i], 4, PAGE_EXECUTE_READWRITE, &oldProt);
         *(PDWORD)RelocateScanCodesPatch1[i] = (DWORD)scanCodeBufferBase;
@@ -392,7 +392,7 @@ void RelocateScanCodes()
         VirtualProtect((PVOID)RelocateScanCodesPatch2[i], 8, oldProt, &oldProt);
     }
 
-    for (int i = 0; i < 12; i++)
+    for (int i = 0; i < 11; i++)
     {
         VirtualProtect((PVOID)RelocateScanCodesPatch3[i], 8, PAGE_EXECUTE_READWRITE, &oldProt);
         *(PDWORD)(RelocateScanCodesPatch3[i] + 3) = (DWORD)(scanCodeBufferBase + 4);
