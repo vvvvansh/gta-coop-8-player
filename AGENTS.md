@@ -1,9 +1,9 @@
-# AGENTS.md — GTA San Andreas 4-player coop
+# AGENTS.md — GTA San Andreas 8-player target (experimental)
 
 Read this first, then MODLOG.md (newest entries at the top), before touching anything.
 
 ## Goal
-Make GTA San Andreas (PC 1.0 US) playable in online coop with up to 4 friends: free roam, cars,
+Target GTA San Andreas (PC 1.0 US) online coop for up to 8 total players (host + 7 friends): free roam, cars,
 weapons, chat, and as much of the story as possible.
 
 ## Layout
@@ -33,7 +33,7 @@ Never commit or ship game files (`gta_sa.exe`, `.img`, `.scm` from Rockstar).
 
 ## Test
 Run both after any client, server or network change, and keep them green.
-- `testing/run-tests.ps1`: headless, about 40 s, no game needed. Server on port 16767 plus `CoopAndreasBot.exe` bots. 8 checks.
+- `testing/run-tests.ps1`: headless, about 40 s, no game needed. Server on port 16767 plus `CoopAndreasBot.exe` bots. 12 checks at the default 8-player setting (8 bots, overflow rejection, slot refill, duplicate nickname, server survival).
 - `testing/lab.ps1`: **test lab**, about 37 s, with the real game. Starts a server (port 16768), the game with `--autotest`
   (auto new game, auto connect as `Tester`) and 3 bots, then checks everything through the game's own logs. 16 checks:
   per-frame hook alive, connect + handshake, host, bot peds spawn/walk/chat, car spawn/enter/exit as a network vehicle,
@@ -160,7 +160,7 @@ Add a new event wherever a feature needs verifying, then assert on it in lab.ps1
 - Log every change to the game folder or the fork in MODLOG.md (date, what, why, how to undo).
 - Do not delete game files; back up into `backup-original/` first.
 - Game addresses are 1.0 US (`PLUGIN_SGV_10US`). Verify any new address against `gta_sa.pdb`/plugin-sdk, or with REA/Ghidra before using it.
-- Player cap: `server-config.ini` `maxplayers` (default `Config::DEFAULT_SERVER_PLAYERS` = 4, hard cap `MAX_SERVER_PLAYERS` = 8).
+- Player cap: `server-config.ini` `maxplayers` (default `Config::DEFAULT_SERVER_PLAYERS` = 8, hard cap `MAX_SERVER_PLAYERS` = 8).
 - Our fork lives on branch `coop4` in `CoopAndreas/`. Rebase it on upstream `main` to pick up new mission sync work.
 - The client sends crash logs to the CoopAndreas devs by default (`report-crashlogs=true` in `coopandreas.ini`).
 - Prefer upstream-compatible changes; keep diffs small so we can rebase on Tornamic/CoopAndreas.
