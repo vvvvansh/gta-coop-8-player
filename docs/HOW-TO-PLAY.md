@@ -1,14 +1,16 @@
-# Playing GTA SA coop with friends (up to 4)
+# Playing GTA SA coop with friends (up to 8 total)
+
+**Eight-player status:** the server and client capacity is configured for 8 total players (host + 7 friends). Eight-player gameplay has not yet been runtime-verified; the existing mission/gameplay validation remains four-player.
 
 ## One-time setup (everyone)
 1. Everyone needs their **own** GTA San Andreas **PC 1.0 US** (don't share your game folder) plus the same coop build:
-   send friends `coop-dev\friend-package\CoopAndreas-coop4-<date>.zip` (made by `testing\make-friend-package.ps1`,
+   send friends `coop-dev\friend-package\CoopAndreas-coop8-<date>.zip` (made by `testing\make-friend-package.ps1`,
    ~2.4 MB, no game files). They copy `game\*` into their GTA folder and run `install.bat` once; the zip's
    README.txt walks them through the rest. `uninstall.bat` undoes it.
 2. No serial key: this fork removed the upstream beta key check, `LaunchCoopAndreas.exe` starts the game in coop.
 
 ## Host (one person)
-1. Run `coop-dev\server\server.exe` and leave the window open. `server-config.ini` next to it has `port = 6767` and `maxplayers = 4`.
+1. Run `coop-dev\server\server.exe` and leave the window open. `server-config.ini` next to it has `port = 6767` and `maxplayers = 8`.
 2. Let friends reach you, using either:
    - a router port-forward of **UDP 6767** to your PC, giving friends your public IP, or
    - a VPN LAN such as Tailscale, ZeroTier or Radmin VPN, giving friends your VPN IP (easier, no router changes).
