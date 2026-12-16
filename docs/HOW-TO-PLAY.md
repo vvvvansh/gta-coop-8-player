@@ -10,7 +10,7 @@
 2. No serial key: this fork removed the upstream beta key check, `LaunchCoopAndreas.exe` starts the game in coop.
 
 ## Host (one person)
-1. Run `coop-dev\server\server.exe` and leave the window open. `server-config.ini` next to it has `port = 6767` and `maxplayers = 8`.
+1. Run `coop-dev\server\server.exe` and leave the window open. Ensure `server-config.ini` next to it has `port = 6767` and `maxplayers = 8`. A pre-existing config may still say 4; edit it before hosting an eight-player session.
 2. Let friends reach you, using either:
    - a router port-forward of **UDP 6767** to your PC, giving friends your public IP, or
    - a VPN LAN such as Tailscale, ZeroTier or Radmin VPN, giving friends your VPN IP (easier, no router changes).
