@@ -1,4 +1,4 @@
-# Builds coop-dev\friend-package\CoopAndreas-coop4-<date>.zip: everything a friend needs to join (or host) with
+# Builds coop-dev\friend-package\CoopAndreas-coop8-<date>.zip: everything a friend needs to join (or host) with
 # exactly our build, and nothing from the game itself (they need their own GTA SA 1.0 US).
 #
 #   powershell -ExecutionPolicy Bypass -File testing\make-friend-package.ps1
@@ -10,7 +10,7 @@
 
 param(
     [string]$Source = 'CoopAndreas',   # folder under coop-dev (e.g. the CoopAndreas-stable worktree)
-    [string]$Label = 'coop4'
+    [string]$Label = 'coop8'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,7 +51,7 @@ pause
 
 # server side
 Copy-Item "$bin\server.exe" "$out\server\"
-Set-Content "$out\server\server-config.ini" "port = 6767`nmaxplayers = 4`n" -Encoding ascii
+Set-Content "$out\server\server-config.ini" "port = 6767`nmaxplayers = 8`n" -Encoding ascii
 
 # GPL: license + our changes as patches against the upstream commit we forked from
 Copy-Item "$src\LICENSE" "$out\LICENSE"
