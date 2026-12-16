@@ -1,5 +1,4 @@
-# Local in-game test: one server + up to 4 game windows on this PC (2x2 grid),
-# optionally topped up with headless bots so you always have 4 players.
+# Local in-game test: one server + game windows and/or headless bots, up to 8 players total.
 #
 #   powershell -ExecutionPolicy Bypass -File testing\test-local.ps1 -Instances 1 -Bots 3
 #   powershell -ExecutionPolicy Bypass -File testing\test-local.ps1 -Instances 2
@@ -10,8 +9,8 @@
 # Start the game windows first so a real game becomes the host, not a bot.
 
 param(
-    [ValidateRange(0, 4)][int]$Instances = 1,
-    [ValidateRange(0, 3)][int]$Bots = 3,
+    [ValidateRange(0, 8)][int]$Instances = 1,
+    [ValidateRange(0, 7)][int]$Bots = 7,
     [int]$Port = 6767,
     [int]$BotSeconds = 600,
     [string]$GameDir = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'GTA San Andreas (test)')  # the test copy: never the game someone plays
@@ -21,14 +20,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $bin = Join-Path $root 'CoopAndreas\build\windows\x86\release'
 
-if ($Instances + $Bots -gt 4) { throw "Instances + Bots must be 4 or fewer (server maxplayers is 4)" }
+if ($Instances + $Bots -gt 8) { throw "Instances + Bots must be 8 or fewer (server maxplayers is 8)" }
 
 
-# server in its own folder with a 4 player cap
+# server in its own folder with an 8 player cap
 $work = Join-Path $env:TEMP "coopandreas-local-$Port"
 New-Item -ItemType Directory -Force $work | Out-Null
 Copy-Item (Join-Path $bin 'server.exe') $work -Force
-Set-Content (Join-Path $work 'server-config.ini') "port = $Port`nmaxplayers = 4`n" -Encoding ascii
+Set-Content (Join-Path $work 'server-config.ini') "port = $Port`nmaxplayers = 8`n" -Encoding ascii
 $server = Start-Process (Join-Path $work 'server.exe') -WorkingDirectory $work -PassThru
 Write-Host "Server pid $($server.Id) on port $Port"
 

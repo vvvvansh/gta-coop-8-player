@@ -8,7 +8,7 @@
 
 param(
     [int]$Port = 16767,
-    [int]$MaxPlayers = 4
+    [ValidateRange(1, 8)][int]$MaxPlayers = 8
 )
 
 $ErrorActionPreference = 'Stop'
@@ -58,11 +58,11 @@ function Add-Result([string]$test, [bool]$pass, [string]$detail) {
 
 $server = Start-Server
 try {
-    # 1. Four players join, see each other move and chat
+    # 1. All configured players join, see each other move and chat
     $bots = 1..$MaxPlayers | ForEach-Object { Start-Bot "Player$_" ($_ - 1) 12 @('--expect-peers', ($MaxPlayers - 1)) }
     Start-Sleep -Seconds 3
 
-    # 2. A fifth player is refused while the server is full
+    # 2. One additional player is refused while the server is full
     $extra = Start-Bot 'Player5' 4 4 @('--expect-refused')
     $extra.WaitForExit()
     $r5 = Get-BotResult 'Player5'
