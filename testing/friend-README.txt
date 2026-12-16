@@ -1,5 +1,7 @@
-GTA San Andreas co-op 1.0.0 (based on CoopAndreas) - up to 4 players
+GTA San Andreas co-op 1.0.2 - 8-player experimental fork
 ==================================================================
+
+The server/client capacity is 8 total players (host + 7 friends). Eight-player in-game operation is not yet runtime-verified; the documented gameplay baseline remains 4 players.
 
 Expect some bugs, save often. Everyone must use THIS package (same build).
 
@@ -14,7 +16,7 @@ INSTALL (everyone)
    No serial key needed: this build starts straight into coop.
 
 HOST (one person)
-1. Run server\server.exe and keep it open (port 6767, max 4 players, see server-config.ini).
+1. Run server\server.exe and keep it open (port 6767, max 8 players, see server-config.ini).
 2. Let your friends reach you, EITHER
    - forward UDP port 6767 on your router to your PC and give them your public IP, OR
    - all install a VPN like Tailscale / ZeroTier / Radmin VPN and use the host's VPN IP (easiest).
