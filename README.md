@@ -10,11 +10,11 @@ Created and largely built by **JessniX**, and maintained by **Multiplayer Everyt
 2. Use a matching 1.0.2 build produced from this fork. The upstream 1.0.1 release is not a substitute; until a 1.0.2 package is published, build this repository from source.
 3. Copy everything in its `game` folder into your GTA San Andreas folder (next to `gta_sa.exe`) and run `install.bat` there once. `uninstall.bat` puts everything back.
 
-Everyone needs the same fork build (1.0.2); the server rejects clients with a different version. The server turns away other versions.
+Everyone needs the same fork build (1.0.2); the server rejects clients with a different version.
 
 ## Play
 
-- **Host:** run `server\server.exe` and leave it open (UDP port 6767, up to 8 total players (host + 7 friends), see `server-config.ini`). Friends reach you through a port forward of UDP 6767, or through a VPN such as Tailscale, ZeroTier or Radmin VPN (easiest).
+- **Host:** run `server\server.exe` and leave it open (UDP port 6767, up to 8 total players, including the host; see `server-config.ini`). Friends reach you through a port forward of UDP 6767, or through a VPN such as Tailscale, ZeroTier or Radmin VPN (easiest).
 - **Everyone, the host too:** start `LaunchCoopAndreas.exe`, then Start Game, enter a nickname, the host's address (the host uses `127.0.0.1`) and port `6767`, and Connect.
 - **The host joins first.** The first player in runs the story, but **anyone can start a mission**: walk into its marker (or type `/mission <name>`) and the host's game starts it, with the host moved to the marker.
 
